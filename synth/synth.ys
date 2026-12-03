@@ -1,0 +1,23 @@
+# Read all RTL modules
+read_verilog -sv rtl/icg_cell.v
+read_verilog -sv rtl/async_fifo.v
+read_verilog -sv rtl/axi4_lite_csr.v
+read_verilog -sv rtl/axis_async_bridge.v
+read_verilog -sv rtl/zero_skip_mac_engine.v
+read_verilog -sv rtl/axi4_cdc_ai_accelerator_top.v
+
+# Elaborate top-level hierarchy
+hierarchy -check -top axi4_cdc_ai_accelerator_top
+
+# High-level synthesis & FSM/memory optimization
+proc; opt; fsm; opt; memory; opt
+
+# Map to generic standard-cell logic gates
+techmap; opt
+abc -g AND,NAND,OR,NOR,XOR,XNOR,MUX
+opt_clean -purge
+
+# Design rule check & area/cell statistics
+check
+stat
+write_verilog -noattr synth/axi4_cdc_ai_accelerator_netlist.v
