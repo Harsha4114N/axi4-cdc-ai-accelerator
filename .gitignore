@@ -1,0 +1,14 @@
+# Simulation binaries & large waveforms
+sim/*.vvp
+sim/*.vcd
+sim/*.fst
+sim/*.lxt
+
+# Synthesis temporary files
+synth/*.json
+synth/*.dot
+
+# OpenLane heavy intermediate runs (we will copy final reports/GDS to docs/)
+pnr/runs/
+__pycache__/
+*.pyc
