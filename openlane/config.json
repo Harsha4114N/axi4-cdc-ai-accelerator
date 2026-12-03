@@ -1,0 +1,24 @@
+{
+    "DESIGN_NAME": "axi4_cdc_ai_accelerator_top",
+    "VERILOG_FILES": [
+        "dir::../rtl/icg_cell.v",
+        "dir::../rtl/async_fifo.v",
+        "dir::../rtl/axi4_lite_csr.v",
+        "dir::../rtl/axis_async_bridge.v",
+        "dir::../rtl/zero_skip_mac_engine.v",
+        "dir::../rtl/axi4_cdc_ai_accelerator_top.v"
+    ],
+    "CLOCK_PORT": ["clk_core", "clk_bus"],
+    "CLOCK_PERIOD": 14.0,
+    "PNR_SDC_FILE": "dir::base.sdc",
+    "SIGNOFF_SDC_FILE": "dir::base.sdc",
+    "FP_CORE_UTIL": 40,
+    "PL_TARGET_DENSITY_PCT": 50,
+    "GPL_CELL_PADDING": 2,
+    "DPL_CELL_PADDING": 2,
+    "MAX_FANOUT_CONSTRAINT": 25,
+    "DIODE_ON_PORTS": "in",
+    "RUN_HEURISTIC_DIODE_INSERTION": true,
+    "GRT_ANTENNA_ITERS": 15,
+    "GRT_ANTENNA_MARGIN": 20
+}

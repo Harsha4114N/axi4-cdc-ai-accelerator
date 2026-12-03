@@ -12,3 +12,4 @@ synth/*.dot
 pnr/runs/
 __pycache__/
 *.pyc
+openlane/runs/

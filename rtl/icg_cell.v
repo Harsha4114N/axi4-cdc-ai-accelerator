@@ -13,9 +13,9 @@ module icg_cell (
     assign effective_en = en | test_en;
 
     // Transparent when clk is LOW; holds steady while clk is HIGH to prevent glitches
-    always @(*) begin
+    always_latch begin
         if (!clk) begin
-            en_latched = effective_en;
+            en_latched <= effective_en;
         end
     end
 
