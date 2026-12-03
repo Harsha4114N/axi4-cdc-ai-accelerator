@@ -35,3 +35,14 @@ A parameterizable, multi-clock INT8 sparse matrix-vector AI accelerator designed
 * `synth/` — Yosys gate-level synthesis script and zero-error `CHECK` log
 * `openlane/` — Multi-clock SDC timing constraints (`base.sdc`) and OpenLane 2 flow configuration (`config.json`)
 * `signoff/` — Final SKY130 physical design metrics (`metrics_sky130.json`) and DRC/LVS manufacturability report
+
+## Verification Waveforms & SKY130 Physical Layout
+
+### 1. Routed SkyWater 130nm GDSII Layout (`0.210 mm²`, DRC/LVS Clean)
+![SKY130 GDSII Layout](docs/gdsii_layout_sky130.jpeg)
+
+### 2. Per-Lane Zero-Skipping Integrated Clock Gating (`56.25%` MAC Savings)
+![Zero-Skipping ICG Waveform](docs/waveform_zero_skip_icg.jpeg)
+
+### 3. Multi-Clock AXI4-Stream CDC Dataflow (`50 MHz` Bus ↔ `125 MHz` Core)
+![Multi-Clock AXI4-Stream CDC Waveform](docs/waveform_top_cdc.jpeg)
