@@ -28,6 +28,8 @@ A parameterizable, multi-clock INT8 sparse matrix-vector AI accelerator designed
 | **Typical Corner Timing (`tt_025C_1v80`)** | **`120.3 MHz`** (`+5.695 ns` setup, `+0.210 ns` hold) | OpenSTA (`25 °C`, `1.80 V`) |
 | **Fast Corner Timing (`ff_n40C_1v95`)** | `+5.660 ns` setup slack, `+0.124 ns` hold slack | OpenSTA (`-40 °C`, `1.95 V`) |
 | **Physical Verification (DRC / LVS)** | **DRC Passed (`0` errors) / LVS Passed** | Magic DRC & Netgen LVS |
+| **Post-Route SDF GLS | **Physical Verification (DRC / LVS)** | **DRC Passed (`0` errors) / LVS Passed** | Magic DRC & Netgen LVS | VCD Power** | **-75.0% gated clock power** (`52.8 µW` → `13.2 µW`), `0` SDF errors | Icarus `-gspecify` & OpenSTA `nom.spef` |
+| **Formal CDC | **Physical Verification (DRC / LVS)** | **DRC Passed (`0` errors) / LVS Passed** | Magic DRC & Netgen LVS | SVA Coverage** | **SAT Proven (40 steps)**, `0` SVA errors, **`8/8` coverpoints (`84%` RTL)** | Yosys `0.46` SAT & Verilator `5.020` |
 
 ## Repository Structure
 * `rtl/` — Parameterizable Verilog/SystemVerilog RTL (`icg_cell.v`, `async_fifo.v`, `axi4_lite_csr.v`, `axis_async_bridge.v`, `zero_skip_mac_engine.v`, `axi4_cdc_ai_accelerator_top.v`)
@@ -46,3 +48,13 @@ A parameterizable, multi-clock INT8 sparse matrix-vector AI accelerator designed
 
 ### 3. Multi-Clock AXI4-Stream CDC Dataflow (`50 MHz` Bus ↔ `125 MHz` Core)
 ![Multi-Clock AXI4-Stream CDC Waveform](docs/waveform_top_cdc.jpeg)
+
+## Reproducible Verification Flows (`Makefile`)
+Full v2.0 post-route SDF, dynamic power, formal SAT, and SVA coverage metrics are documented in [docs/V2_VERIFICATION_SIGNOFF.md](docs/V2_VERIFICATION_SIGNOFF.md).
+
+```bash
+make sim_rtl   # Icarus Verilog full-SoC RTL testbench
+make sim_sva   # Verilator 5.020 bound SVA (14 assertions) & 8/8 functional coverage
+make formal    # Yosys SAT formal CDC proof of async_fifo (40 steps)
+make gls       # Post-route SDF back-annotated gate-level simulation (SKY130)
+make power     # OpenSTA VCD dynamic power comparison (ICG_ON vs. ICG_OFF)

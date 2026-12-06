@@ -1,0 +1,22 @@
+[tasks]
+bmc
+cover
+
+[options]
+bmc: mode bmc
+bmc: depth 45
+cover: mode cover
+cover: depth 50
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal async_fifo.v
+read -sv -formal async_fifo_formal.sv
+prep -top async_fifo
+memory_map
+
+[files]
+rtl/async_fifo.v
+formal/async_fifo_formal.sv

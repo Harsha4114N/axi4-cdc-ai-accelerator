@@ -13,3 +13,13 @@ pnr/runs/
 __pycache__/
 *.pyc
 openlane/runs/
+
+# Verilator build directory & raw coverage binary
+sim/verilator_obj/
+logs/*.dat
+logs/annotated_cov/
+
+# Temporary formal run directories
+formal/async_fifo/
+formal/async_fifo_bmc/
+formal/async_fifo_cover/
